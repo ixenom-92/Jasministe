@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7ed">
+<title>Jasmínka.cz — Tady jsem já!</title>
+<style>
+:root{--paper:#fff7ed;--ink:#281a35;--plum:#59327e;--pink:#fc9fc3;--line:#33203e;--white:#fffdfa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.55 "Trebuchet MS",system-ui,sans-serif}button,input,select{font:inherit}h1,h2,h3,p{margin:0 0 .65em}h1,h2,h3,.brand{font-family:Georgia,serif;line-height:1.03}h1{font-size:clamp(3.6rem,9vw,8.4rem);letter-spacing:-.085em;margin-bottom:.24em}h1 em{color:#7d3da1}h2{font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.045em}h3{font-size:1.55rem}a{color:inherit}header{border-bottom:1px solid var(--line)}.wrap{width:min(1140px,calc(100% - 36px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}.brand{font-size:1.55rem;font-weight:bold;text-decoration:none;white-space:nowrap}.brand span{color:#8a3790}nav{display:flex;gap:7px 18px;flex-wrap:wrap}nav a{font-size:.91rem;font-weight:bold;text-decoration:none}nav a:hover{text-decoration:underline}main section{scroll-margin-top:20px}.hero{display:grid;grid-template-columns:1.14fr 1fr;gap:42px;align-items:center;padding:60px 0 45px}.hero p{max-width:37ch;font-size:1.13rem}.kicker{text-transform:uppercase;font-weight:900;letter-spacing:.16em;font-size:.78rem!important}.actions,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.button,button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:8px 17px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font-weight:bold;cursor:pointer;text-decoration:none;box-shadow:2px 3px 0 var(--line)}.primary,button[aria-pressed=true]{background:var(--plum);color:white}button:hover,.button:hover{transform:translateY(-2px)}button:active,.button:active{transform:translateY(2px);box-shadow:none}:focus-visible{outline:3px dashed #8348ae;outline-offset:4px}
+figure{margin:0;min-width:0}.art{aspect-ratio:1.23;position:relative;overflow:hidden;display:grid;place-items:center;border:2px solid var(--line);border-radius:27% 28% 22px 22px;background:radial-gradient(circle at 17% 21%,#fff5b5 0 1.5%,transparent 1.6%),radial-gradient(circle at 84% 74%,#fff5b5 0 2%,transparent 2.1%),#c8aff6;box-shadow:7px 8px 0 var(--line);isolation:isolate}.art:before{content:"";position:absolute;inset:14% 17%;border:2px dashed #573373;border-radius:50%;transform:rotate(-28deg);z-index:-1}.flower{width:38%;aspect-ratio:1;position:relative;display:grid;place-items:center;transform:rotate(-9deg)}.petal{position:absolute;width:55%;height:63%;top:-7%;left:22.5%;border:2px solid var(--line);border-radius:49%;background:#fa9ac2;transform-origin:50% 92%;transform:rotate(var(--angle)) translateY(-24%)}.face{z-index:1;width:68%;aspect-ratio:1;border:2px solid var(--line);border-radius:50%;background:#ffe38d;display:grid;place-content:center;font:bold clamp(1.8rem,5vw,4rem)/1 Georgia}.face span{transform:rotate(90deg)}.star{position:absolute;color:#53346f;font-size:clamp(1.8rem,5vw,4rem);line-height:1}.star.one{top:18%;right:15%}.star.two{bottom:16%;left:13%}.star.three{top:36%;left:12%;font-size:1.55rem}.portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:2}.art.photo-mode:before,.art.photo-mode .flower,.art.photo-mode .star{visibility:hidden}figcaption{font-size:.88rem;margin-top:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}figcaption button{font-size:.88rem;padding:4px 10px}.note{font-size:.9rem}
+.strip{display:flex;gap:12px;flex-wrap:wrap;padding:16px 0 28px}.tag{padding:5px 13px;border:1px solid var(--line);border-radius:30px;font-size:.9rem;font-weight:bold;background:#ffdb97}.tag:nth-child(2){background:#ffd0e2}.tag:nth-child(3){background:#c4ecd5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:0 0 32px}.panel{border:2px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,34px);box-shadow:4px 5px 0 var(--line);min-width:0;background:#fffdfa}.panel p{max-width:55ch}.lavender{background:#e9dcff}.mint{background:#dff5e8}.yellow{background:#fff1bd}.pink{background:#ffe1ec}.wide{grid-column:1/-1}.schedule{padding-left:24px;margin-bottom:0}.schedule li{padding:3px 0}.piano{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:15px 0}.piano button{padding:4px 0;min-width:0;height:86px;align-items:flex-end;border-radius:7px;font-size:.85rem}.piano button.playing{background:#ffb5d4;transform:translateY(3px);box-shadow:none}.dance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.dance button{font-size:1.55rem;padding:6px}.dance button.lit{background:#ffb64d;transform:translateY(3px);box-shadow:none}.feedback{min-height:1.6em;margin:.75em 0 0;font-weight:bold}.trip{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}.fields{display:grid;gap:11px;grid-template-columns:repeat(2,minmax(0,1fr))}.fields label{display:grid;gap:4px;font-weight:bold;font-size:.92rem}.fields label:first-child{grid-column:1/-1}.fields :is(input,select){min-width:0;width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--white);padding:8px;color:var(--ink)}form .actions{margin-top:15px}footer{border-top:1px solid var(--line);padding:20px 0;font-size:.9rem}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}[hidden]{display:none!important}
+@media(max-width:740px){.top,.hero,.trip{display:grid;grid-template-columns:1fr}.hero{gap:20px;padding-top:35px}.hero figure{width:min(100%,470px)}.grid{grid-template-columns:1fr}.top{gap:10px}nav a{padding:4px 0}.art{max-height:380px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="#o-mne">✿ Jasmínka<span>.cz</span></a><nav aria-label="Hlavní menu"><a href="#o-mne">O mně</a><a href="#skola">Škola</a><a href="#klavir">Klavír</a><a href="#tanec">Tanec</a><a href="#vylet">Domluvit výlet</a></nav></div></header>
+<main class="wrap">
+<section class="hero" id="o-mne" aria-labelledby="welcome">
+<div><p class="kicker">Můj malý svět</p><h1 id="welcome">Ahoj, já jsem <em>Jasmínka!</em></h1><p>Chodím do školy, učím se hrát na klavír a když se rozezní hudba, nohy mi samy tančí. Moje nejoblíbenější věc? Vymyslet vlastní melodii a pak na ni zkusit zatancovat.</p>
+<div class="actions"><a class="button primary" href="#klavir">Zahraj si se mnou</a><button type="button" id="surprise">✦ Vylosovat výzvu</button></div><p class="feedback" id="challenge" role="status"></p></div>
+<figure><div class="art" id="art"><span class="star one" aria-hidden="true">✧</span><span class="star two" aria-hidden="true">✦</span><span class="star three" aria-hidden="true">✧</span><div class="flower" aria-hidden="true"><i class="petal" style="--angle:0deg"></i><i class="petal" style="--angle:72deg"></i><i class="petal" style="--angle:144deg"></i><i class="petal" style="--angle:216deg"></i><i class="petal" style="--angle:288deg"></i><div class="face"><span>☺</span></div></div><img class="portrait" id="portrait" alt="Fotka vybraná pro Jasmínčin web" hidden></div>
+<figcaption><button id="pick" type="button">Přidat vlastní fotku</button><button id="remove-photo" type="button" hidden>Vrátit ilustraci</button><input type="file" id="photo" accept="image/*" hidden><span id="photo-status" role="status">Fotka se zobrazí jen v tomto okně.</span></figcaption></figure>
+</section>
+<div class="strip" aria-label="Co mám ráda"><span class="tag">♫ První melodie</span><span class="tag">♥ Tanec po škole</span><span class="tag">✿ Výlety s rodinou</span></div>
+<div class="grid">
+<section class="panel lavender" id="skola"><p class="kicker">Škola</p><h2>Co mám v aktovce?</h2><p>Vyber den a mrkni do mého ukázkového rozvrhu.</p><div id="days" class="row" role="group" aria-label="Den v týdnu"></div><div id="schedule" aria-live="polite"></div></section>
+<section class="panel mint" id="klavir"><p class="kicker">Klavír</p><h2>Zahraj mi tón</h2><p>Klikej na klávesy a vymysli vlastní melodii. Nebo si poslechni moji Květinovou písničku.</p><div id="keys" class="piano" role="group" aria-label="Klavírní klávesy"></div><button type="button" class="primary" id="song">♫ Přehrát písničku</button><p id="sound-status" class="feedback" role="status"></p></section>
+<section class="panel yellow wide" id="tanec"><p class="kicker">Tanec</p><h2>Zapamatuj si můj tanec</h2><p>Spusť hru, sleduj, která tlačítka se rozsvítí, a pak je stiskni ve stejném pořadí. Po každém kole přidám jeden krok.</p><div class="dance" id="steps" role="group" aria-label="Taneční kroky"></div><button type="button" class="primary" id="start">Spustit hru</button><p id="dance-status" class="feedback" role="status">Kolik kroků si zapamatuješ?</p></section>
+<section class="panel pink wide trip" id="vylet"><div><p class="kicker">Domluvit výlet</p><h2>Co podnikneme?</h2><p>Vyber, kam bychom mohli vyrazit, a sestav kartičku s plánem pro rodinu.</p><p class="note">Ukázková domluva. Kartičku si můžeš stáhnout. Web ji nikam neposílá.</p></div>
+<div><form id="trip-form"><div class="fields"><label>Co podnikneme<select id="activity"><option>Piknik s bublifukem</option><option>Výprava za pokladem</option><option>Odpoledne s hudbou</option></select></label><label>Den<input type="date" id="date" required></label><label>Čas<input type="time" id="time" value="15:00" required></label></div><div class="actions"><button type="submit" class="primary">Vytvořit kartičku</button><button type="button" id="download" hidden>Stáhnout kartičku</button></div></form><p id="trip-status" class="feedback" role="status"></p></div>
+</section>
+</div></main>
+<footer><div class="wrap"><strong>✿ Jasmínka.cz</strong><span>Ukázkový web s vymyšleným rozvrhem a příběhem.</span><a href="#o-mne">Zpátky nahoru</a></div></footer>
+<script>
+"use strict";
+const byId = (id) => document.getElementById(id);
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+function makeButton(label) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  return button;
+}
+
+const challenges = [
+  "Vymysli tanec, který se vejde do čtyř tlesknutí.",
+  "Nakresli květinu barvou, kterou ještě nikdy neměla.",
+  "Zahraj tři tóny a dej svojí melodii jméno.",
+  "Zkus deset vteřin stát jako plameňák.",
+  "Najdi kolem sebe tři věci, které mají stejnou barvu."
+];
+let challengeIndex = -1;
+byId("surprise").onclick = () => {
+  const offset = 1 + Math.floor(Math.random() * (challenges.length - 1));
+  challengeIndex = (challengeIndex + offset) % challenges.length;
+  byId("challenge").textContent = challenges[challengeIndex];
+};
+
+const photo = byId("photo");
+const portrait = byId("portrait");
+let displayedPhoto;
+let photoVersion = 0;
+byId("pick").onclick = () => photo.click();
+photo.onchange = () => {
+  const file = photo.files[0];
+  photo.value = "";
+  if (!file) return;
+  const version = ++photoVersion;
+  const url = URL.createObjectURL(file);
+  const preview = new Image();
+  preview.onload = () => {
+    if (version !== photoVersion) return URL.revokeObjectURL(url);
+    if (displayedPhoto) URL.revokeObjectURL(displayedPhoto);
+    displayedPhoto = url;
+    portrait.src = url;
+    portrait.hidden = false;
+    byId("art").classList.add("photo-mode");
+    byId("remove-photo").hidden = false;
+    byId("photo-status").textContent = "Fotka je načtená jen v tomto okně.";
+  };
+  preview.onerror = () => {
+    URL.revokeObjectURL(url);
+    if (version === photoVersion) byId("photo-status").textContent = "Tuhle fotku se nepodařilo otevřít. Zkus JPG nebo PNG.";
+  };
+  preview.src = url;
+};
+byId("remove-photo").onclick = () => {
+  photoVersion++;
+  portrait.hidden = true;
+  portrait.removeAttribute("src");
+  URL.revokeObjectURL(displayedPhoto);
+  displayedPhoto = undefined;
+  byId("art").classList.remove("photo-mode");
+  byId("remove-photo").hidden = true;
+  byId("photo-status").textContent = "Fotka se zobrazí jen v tomto okně.";
+  byId("pick").focus();
+};
+
+const week = [
+  ["Pondělí", ["Čeština", "Matematika", "Prvouka", "Výtvarná výchova"], "Přibal pastelky."],
+  ["Úterý", ["Matematika", "Čtení", "Angličtina", "Tělocvik"], "Přibal tenisky."],
+  ["Středa", ["Čeština", "Prvouka", "Matematika", "Hudební výchova"], "Vzpomeneš si na oblíbenou písničku?"],
+  ["Čtvrtek", ["Čtení", "Matematika", "Angličtina", "Pracovní činnosti"], "Přibal lepidlo."],
+  ["Pátek", ["Čeština", "Matematika", "Tělocvik", "Třídní čtení"], "Vyber si knížku na víkend."]
+];
+const dayButtons = week.map(([day], index) => {
+  const button = makeButton(day.slice(0, 2));
+  button.setAttribute("aria-label", day);
+  button.onclick = () => showDay(index);
+  byId("days").append(button);
+  return button;
+});
+function showDay(index) {
+  const [day, subjects, reminder] = week[index];
+  dayButtons.forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+  const heading = document.createElement("h3");
+  heading.textContent = day;
+  heading.style.marginTop = "1rem";
+  const list = document.createElement("ol");
+  list.className = "schedule";
+  for (const subject of subjects) {
+    const item = document.createElement("li");
+    item.textContent = subject;
+    list.append(item);
+  }
+  const tip = document.createElement("p");
+  tip.className = "feedback";
+  tip.textContent = reminder;
+  byId("schedule").replaceChildren(heading, list, tip);
+}
+showDay(0);
+
+const notes = ["C", "D", "E", "F", "G", "A", "H", "C⁺"];
+const semitones = [0, 2, 4, 5, 7, 9, 11, 12];
+const keyTimers = [];
+let audio;
+async function enableAudio() {
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    audio ||= new Audio();
+    if (audio.state !== "running") await audio.resume();
+    return true;
+  } catch {
+    byId("sound-status").textContent = "V tomto prohlížeči se nepodařilo spustit zvuk.";
+    return false;
+  }
+}
+function playNote(index) {
+  const oscillator = audio.createOscillator();
+  const volume = audio.createGain();
+  const now = audio.currentTime;
+  oscillator.type = "triangle";
+  oscillator.frequency.value = 261.626 * 2 ** (semitones[index] / 12);
+  volume.gain.setValueAtTime(.001, now);
+  volume.gain.exponentialRampToValueAtTime(.18, now + .025);
+  volume.gain.exponentialRampToValueAtTime(.001, now + .35);
+  oscillator.connect(volume).connect(audio.destination);
+  oscillator.start(now);
+  oscillator.stop(now + .36);
+  oscillator.onended = () => { oscillator.disconnect(); volume.disconnect(); };
+  const button = pianoButtons[index];
+  button.classList.add("playing");
+  clearTimeout(keyTimers[index]);
+  keyTimers[index] = setTimeout(() => button.classList.remove("playing"), 220);
+}
+const pianoButtons = notes.map((note, index) => {
+  const button = makeButton(note);
+  button.setAttribute("aria-label", index === 7 ? "Vyšší C" : "Tón " + note);
+  button.onclick = async () => {
+    if (await enableAudio()) {
+      playNote(index);
+      byId("sound-status").textContent = "Zazněl tón " + note + ".";
+    }
+  };
+  byId("keys").append(button);
+  return button;
+});
+byId("song").onclick = async () => {
+  const button = byId("song");
+  button.disabled = true;
+  try {
+    if (!await enableAudio()) return;
+    byId("sound-status").textContent = "Hraje Květinová písnička.";
+    for (const note of [0, 2, 4, 2, 1, 3, 5, 4, 2, 1, 0]) {
+      playNote(note);
+      await wait(285);
+    }
+    byId("sound-status").textContent = "Hotovo! Zkus C, E, G, E.";
+  } finally {
+    button.disabled = false;
+  }
+};
+
+const moves = [["👏", "Tlesk"], ["🌀", "Otočka"], ["⭐", "Výskok"], ["👣", "Dup"]];
+const danceStatus = byId("dance-status");
+const start = byId("start");
+let sequence = [];
+let step = 0;
+let accepting = false;
+let danceVersion = 0;
+const moveButtons = moves.map(([icon, label], index) => {
+  const button = makeButton(icon);
+  button.setAttribute("aria-label", label);
+  button.title = label;
+  button.onclick = () => chooseStep(index);
+  byId("steps").append(button);
+  return button;
+});
+async function showRound(version) {
+  accepting = false;
+  step = 0;
+  sequence.push(Math.floor(Math.random() * moves.length));
+  danceStatus.textContent = "Kolo " + sequence.length + ". Sleduj kroky.";
+  await wait(500);
+  for (const index of sequence) {
+    if (version !== danceVersion) return;
+    moveButtons[index].classList.add("lit");
+    danceStatus.textContent = moves[index][1] + "!";
+    await wait(500);
+    moveButtons[index].classList.remove("lit");
+    await wait(230);
+  }
+  if (version !== danceVersion) return;
+  accepting = true;
+  danceStatus.textContent = "Teď ty! Zopakuj " + sequence.length + " " +
+    (sequence.length === 1 ? "krok." : sequence.length < 5 ? "kroky." : "kroků.");
+}
+function chooseStep(index) {
+  if (!accepting) return;
+  if (sequence[step] !== index) {
+    accepting = false;
+    danceStatus.textContent = "Tentokrát mělo přijít „" + moves[sequence[step]][1] +
+      "“. Dokončená kola: " + (sequence.length - 1) + ".";
+    start.textContent = "Zkusit znovu";
+    return;
+  }
+  step++;
+  if (step === sequence.length) {
+    accepting = false;
+    danceStatus.textContent = "Správně! Přidávám další krok.";
+    const version = danceVersion;
+    setTimeout(() => { if (version === danceVersion) showRound(version); }, 650);
+  } else {
+    danceStatus.textContent = "Správně. Pokračuj! (" + step + " / " + sequence.length + ")";
+  }
+}
+start.onclick = () => {
+  if (start.textContent === "Zastavit hru") {
+    danceVersion++;
+    accepting = false;
+    moveButtons.forEach((button) => button.classList.remove("lit"));
+    start.textContent = "Spustit hru";
+    danceStatus.textContent = "Hra zastavena.";
+    return;
+  }
+  sequence = [];
+  start.textContent = "Zastavit hru";
+  showRound(++danceVersion);
+};
+
+const tripForm = byId("trip-form");
+const download = byId("download");
+const tripStatus = byId("trip-status");
+let card = "";
+tripForm.oninput = () => {
+  card = "";
+  download.hidden = true;
+  tripStatus.textContent = "";
+};
+tripForm.onsubmit = (event) => {
+  event.preventDefault();
+  const [year, month, day] = byId("date").value.split("-").map(Number);
+  const date = new Intl.DateTimeFormat("cs-CZ", { dateStyle: "long" }).format(
+    new Date(year, month - 1, day)
+  );
+  const plan = byId("activity").value + " • " + date + " v " + byId("time").value;
+  card = "✿ Jasmínčin nápad na výlet\n\n" + plan + "\n\nUkázková kartička pro rodinu.\n";
+  tripStatus.textContent = plan;
+  download.hidden = false;
+};
+download.onclick = () => {
+  const url = URL.createObjectURL(new Blob([card], { type: "text/plain;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "jasmincin-vylet.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+</script>
+</body>
+</html>
+
